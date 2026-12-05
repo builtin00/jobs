@@ -75,9 +75,11 @@ input[type=file]::file-selector-button{background:var(--lime);color:#000;border:
 <div class="f"><label for="cv">السي في <i>*</i> <span class="hint">(PDF أو Word، أقصى حجم ٢٥ ميجا)</span></label>
 <input id="cv" type="file" accept=".pdf,.doc,.docx"><div class="err" id="cvErr"></div></div>
 
-<div class="f"><label for="pf">البورتفوليو <i>*</i> <span class="hint">(ارفع ملف لحد ٢٥ ميجا أو حط لينك)</span></label>
+<div class="f"><label for="pf">البورتفوليو <i>*</i> <span class="hint">(واحد بس من الاتنين كفاية)</span></label>
+<div class="hint" style="margin:4px 0 8px">ارفع ملف البورتفوليو (PDF أو ZIP أو صور، لحد ٢٥ ميجا)</div>
 <input id="pf" type="file" accept=".pdf,.zip,.png,.jpg,.jpeg">
 <div class="or">أو</div>
+<div class="hint" style="margin-bottom:8px">حط لينك أعمالك (Behance أو Drive أو موقعك)</div>
 <input id="pfLink" name="portfolio_link" type="text" inputmode="url" class="ltr" placeholder="behance.net/your-name">
 <div class="err" id="pfErr"></div></div>
 
@@ -151,7 +153,7 @@ form.addEventListener('submit', async e => {
   let cvMsg = '', pfMsg = '';
   if (!cv) cvMsg = 'ارفع السي في';
   else if (cv.size > MAX_MB * 1048576) cvMsg = 'الملف أكبر من ' + MAX_MB + ' ميجا';
-  if (!pf && !link) pfMsg = 'ارفع ملف البورتفوليو أو حط لينك';
+  if (!pf && !link) pfMsg = 'ارفع ملف البورتفوليو أو حط لينك أعمالك (واحد منهم كفاية)';
   else if (pf && pf.size > MAX_MB * 1048576) pfMsg = 'الملف أكبر من ' + MAX_MB + ' ميجا';
   else if (!pf && !/^https?:\/\/\S+\.\S+/.test(link)) pfMsg = 'اللينك مكتوب غلط';
   document.getElementById('cvErr').textContent = cvMsg;
