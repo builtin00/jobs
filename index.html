@@ -84,7 +84,7 @@ input[type=file]::file-selector-button{background:var(--lime);color:#000;border:
 <div class="err" id="pfErr"></div></div>
 
 <div class="f">
-<span class="lbl">أنسب مواعيد نكلمك فيها <i>*</i> <span class="hint">(من ١٠ ص لـ ٦ م، خلال ٣ أيام)</span></span>
+<span class="lbl">أنسب مواعيد نكلمك فيها <i>*</i> <span class="hint">(من ١٠ ص لـ ٦ م، بعد ٣ أيام من التقديم)</span></span>
 <div id="days"></div>
 <div class="err" id="slotErr"></div>
 </div>
@@ -105,8 +105,14 @@ const ENDPOINT = "https://script.google.com/macros/s/AKfycbzyCRmcG-GehkZPutmLko8
  
 const SLOTS = ['١٠ - ١٢','١٢ - ٢','٢ - ٤','٤ - ٦'];
 const daysEl = document.getElementById('days');
-for (let i = 1; i <= 3; i++) {
-  const d = new Date(); d.setDate(d.getDate() + i);
+// أول يوم متاح بعد ٣ أيام من التقديم، وبيعرض ٣ أيام شغل (من غير الجمعة)
+const START_AFTER = 3, DAYS_SHOWN = 3;
+const dates = [];
+for (let i = START_AFTER; dates.length < DAYS_SHOWN; i++) {
+  const x = new Date(); x.setDate(x.getDate() + i);
+  if (x.getDay() !== 5) dates.push(x);
+}
+for (const d of dates) {
   const label = d.toLocaleDateString('ar-EG', {weekday:'long', day:'numeric', month:'long'});
   const box = document.createElement('div'); box.className = 'day';
   box.innerHTML = '<b>' + label + '</b><div class="slots">' + SLOTS.map(s =>
